@@ -28,7 +28,7 @@ import org.slf4j.LoggerFactory;
 
 public class ZyrodClient implements ClientModInitializer {
     public static final String NAME = "Zyrod";
-    public static final String VERSION = "1.1.0";
+    public static final String VERSION = "1.2.0";
     public static final Logger LOG = LoggerFactory.getLogger(NAME);
     public static final MinecraftClient mc = MinecraftClient.getInstance();
 

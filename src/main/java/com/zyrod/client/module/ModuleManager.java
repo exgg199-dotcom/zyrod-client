@@ -18,20 +18,30 @@ public class ModuleManager {
     private final Set<Integer> heldKeys = new HashSet<>();
 
     public void init() {
+        Module.bindClient(MinecraftClient.getInstance());
         // Combat
         modules.add(new KillAura());
         modules.add(new TriggerBot());
         modules.add(new AutoTotem());
+        modules.add(new Velocity());
+        modules.add(new Criticals());
         // Movement
         modules.add(new Fly());
         modules.add(new Speed());
         modules.add(new Sprint());
         modules.add(new Step());
         modules.add(new Spider());
+        modules.add(new NoSlow());
+        modules.add(new Jesus());
+        modules.add(new Scaffold());
+        modules.add(new AirJump());
+        modules.add(new AutoWalk());
         // Player
         modules.add(new NoFall());
         modules.add(new FastPlace());
         modules.add(new AutoRespawn());
+        modules.add(new AutoTool());
+        modules.add(new ChestStealer());
         // Render
         modules.add(new Hud());
         modules.add(new Fullbright());

@@ -12,7 +12,14 @@
     "BlockMixin",
     "MinecraftClientStaticMixin",
     "BlockRenderManagerMixin",
-    "IndigoTerrainMixin"
+    "IndigoTerrainMixin",
+    "SodiumOcclusionMixin",
+    "SodiumBlockRendererMixin",
+    "SodiumFluidRendererMixin",
+    "ClientPlayNetworkHandlerMixin",
+    "ClientPlayerInteractionManagerMixin",
+    "ClientPlayerEntityMixin",
+    "FluidBlockMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

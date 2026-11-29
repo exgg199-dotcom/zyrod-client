@@ -7,7 +7,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Module {
-    protected static final MinecraftClient mc = MinecraftClient.getInstance();
+    /**
+     * Final degil: Module sinifi oyun baslarken (bloklar kaydedilirken) erken yuklenirse
+     * getInstance() henuz null olabilir; ModuleManager.init() bunu tekrar ayarlar.
+     */
+    protected static MinecraftClient mc = MinecraftClient.getInstance();
+
+    static void bindClient(MinecraftClient client) { mc = client; }
 
     public final String name;
     public final String description;

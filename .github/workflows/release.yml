@@ -37,7 +37,7 @@ jobs:
             **Kurulum:** Fabric Loader 1.21.1 + Fabric API kurun, `zyrod-client-*.jar` dosyasini `.minecraft/mods` klasorune atin.
             **Menu:** Sag Shift, sohbete `/zyrod` veya ESC menusundeki Zyrod butonu (telefon icin)
 
-            Moduller: KillAura, TriggerBot, AutoTotem, Fly, Speed, Sprint, Step, Spider, NoFall, FastPlace, AutoRespawn, HUD, Fullbright, ESP, NoHurtCam, XRay
+            Moduller: KillAura, TriggerBot, AutoTotem, Velocity (Anti-KB), Criticals, Fly, Speed, Sprint, Step, Spider, NoSlow, Jesus, Scaffold, AirJump, AutoWalk, NoFall, FastPlace, AutoRespawn, AutoTool, ChestStealer, HUD, Fullbright, ESP, NoHurtCam, XRay (Sodium destekli)
 
             Sohbete `/zyrod <modul>` yazarak da modul acip kapatabilirsiniz (orn. `/zyrod XRay`).
 

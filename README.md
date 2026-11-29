@@ -25,21 +25,42 @@ ClickGUI: **Dokun / sol tık** aç/kapat · **[+]** veya sağ tık ayarlar · **
 | Combat | KillAura (R) | Menzildeki oyuncu/düşman/pasif moblara otomatik vurur (Range, Rotate, Cooldown) |
 | Combat | TriggerBot | Nişangahtaki varlığa vurur |
 | Combat | AutoTotem | Sol ele otomatik Totem koyar |
+| Combat | Velocity | Anti-KB: vurulma ve patlama geri tepmesini azaltır/kaldırır (Horizontal%, Vertical%) |
+| Combat | Criticals | Her vuruş kritik vuruş olur |
 | Movement | Fly (F) | Hayatta kalmada uçuş (Speed, AntiKick) |
 | Movement | Speed | Hızlı hareket (Speed, AutoJump) |
 | Movement | Sprint | Sürekli koşma |
 | Movement | Step | Bloklara zıplamadan çıkma (Height) |
 | Movement | Spider | Duvara tırmanma |
+| Movement | NoSlow | Yemek yerken / kalkan tutarken yavaşlamazsın |
+| Movement | Jesus | Su ve lav üstünde yürüme (eğilerek dalarsın) |
+| Movement | Scaffold | Ayağının altına otomatik blok koyar (Tower) |
+| Movement | AirJump | Havada zıplama |
+| Movement | AutoWalk | Otomatik ileri yürüme |
 | Player | NoFall | Düşme hasarını tamamen engeller (düşüş sırasında da) |
 | Player | FastPlace | Blok koyma gecikmesi yok |
 | Player | AutoRespawn | Otomatik yeniden doğma |
+| Player | AutoTool | Kazarken en hızlı aleti seçer |
+| Player | ChestStealer | Sandık/fıçı/shulker içeriğini otomatik alır |
 | Render | HUD | Watermark, ArrayList, koordinat (Rainbow) |
 | Render | Fullbright | Gece görüşü |
 | Render | ESP | Varlıkları duvar arkasından kutu + isim + can ile gösterir (mobilde de çalışır), isteğe bağlı Glow |
 | Render | NoHurtCam | Hasar kamera sallanmasını kapatır |
 | Render | XRay (X) | Sadece madenleri, spawner, sandık ve lavı gösterir |
 
-> XRay, Sodium / Embeddium gibi render modlarıyla birlikte çalışmaz (vanilla + Fabric API ile çalışır).
+> XRay, Sodium yüklüyse otomatik olarak Sodium'un yöntemini kullanır (0.5 / 0.6 / 0.8 destekli); Sodium yoksa vanilla + Fabric API yöntemi çalışır.
+
+## Anticheat testi (Paper 1.21.1 + GrimAC 2.3.75)
+Hilesiz oynanışta Grim hiç alarm vermedi. Modüllerin Grim'e karşı sonuçları:
+
+| Grim'in yakaladıkları | Grim'in yakalamadıkları |
+|---|---|
+| Speed, Fly, Spider, Jesus (Simulation) | Sprint, TriggerBot |
+| NoFall, Criticals (GroundSpoof) | AutoTotem, FastPlace, ChestStealer, AutoTool |
+| Velocity (AntiKB) | ESP, XRay, Fullbright, NoHurtCam, HUD (sadece istemci tarafı) |
+| KillAura (AimDuplicateLook) | |
+| Scaffold (RotationPlace, Post) | |
+| AirJump, Step, NoSlow (az sayıda) | |
 
 ## Not
 Tek oyunculu dünyalar veya buna izin veren sunucular içindir. Çoğu sunucuda bu tür modlar
