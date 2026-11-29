@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build
+        run: chmod +x gradlew && ./gradlew build
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Zyrod Client ${{ github.ref_name }}
+          body: |
+            Minecraft Java 1.21.1 icin Fabric utility client.
+
+            **Kurulum:** Fabric Loader 1.21.1 + Fabric API kurun, `zyrod-client-*.jar` dosyasini `.minecraft/mods` klasorune atin.
+            **ClickGUI:** Sag Shift
+
+            Moduller: KillAura, TriggerBot, AutoTotem, Fly, Speed, Sprint, Step, Spider, NoFall, FastPlace, AutoRespawn, HUD, Fullbright, ESP, NoHurtCam
+
+            > Uyari: Cogu sunucuda bu tur modlar kurallara aykiridir ve ban sebebidir.
+          files: |
+            build/libs/zyrod-client-*.jar
+          fail_on_unmatched_files: true
