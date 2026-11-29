@@ -19,7 +19,10 @@
     "ClientPlayNetworkHandlerMixin",
     "ClientPlayerInteractionManagerMixin",
     "ClientPlayerEntityMixin",
-    "FluidBlockMixin"
+    "FluidBlockMixin",
+    "CameraMixin",
+    "EntityMixin",
+    "KeyboardInputMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

@@ -7,6 +7,8 @@ Minecraft **Java 1.21.1** (1.21.x) için Fabric tabanlı utility client.
 2. [Fabric API](https://modrinth.com/mod/fabric-api) (1.21.1) jar'ını `mods` klasörüne atın.
 3. `./gradlew build` ile derleyin, `build/libs/zyrod-client-1.0.0.jar` dosyasını `mods` klasörüne kopyalayın.
 
+Bazı modüller açık kaynak client'lardaki (Meteor, Wurst, LiquidBounce) yaygın özelliklerden esinlenerek sıfırdan yazılmıştır; bu projelerden kod kopyalanmamıştır.
+
 ## Kullanım
 Menüyü (ClickGUI) açmanın 3 yolu:
 - **Sağ Shift** tuşu (PC — Kontroller menüsünden değiştirilebilir)
@@ -42,11 +44,17 @@ ClickGUI: **Dokun / sol tık** aç/kapat · **[+]** veya sağ tık ayarlar · **
 | Player | AutoRespawn | Otomatik yeniden doğma |
 | Player | AutoTool | Kazarken en hızlı aleti seçer |
 | Player | ChestStealer | Sandık/fıçı/shulker içeriğini otomatik alır |
+| Player | AutoArmor | Envanterdeki en iyi zırhı otomatik giyer (elytrayı ellemez) |
+| Player | AutoEat | Açlık eşiğin altına düşünce hotbardaki yemeği yer (zehirli yemekleri atlar) |
 | Render | HUD | Watermark, ArrayList, koordinat (Rainbow) |
 | Render | Fullbright | Gece görüşü |
 | Render | ESP | Varlıkları duvar arkasından kutu + isim + can ile gösterir (mobilde de çalışır), isteğe bağlı Glow |
 | Render | NoHurtCam | Hasar kamera sallanmasını kapatır |
 | Render | XRay (X) | Sadece madenleri, spawner, sandık ve lavı gösterir |
+| Render | Tracers | Ekran ortasından oyunculara/moblara çizgi çeker |
+| Render | StorageESP | Sandık, fıçı, shulker, ender sandığı ve spawner'ları duvar arkasından gösterir |
+| Render | Zoom (C) | Yakınlaştırma (Level) |
+| Render | Freecam | Kamerayı bedenden ayırıp serbestçe gezdirir, karakter yerinde kalır |
 
 > XRay, Sodium yüklüyse otomatik olarak Sodium'un yöntemini kullanır (0.5 / 0.6 / 0.8 destekli); Sodium yoksa vanilla + Fabric API yöntemi çalışır.
 

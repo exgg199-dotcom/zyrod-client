@@ -42,12 +42,18 @@ public class ModuleManager {
         modules.add(new AutoRespawn());
         modules.add(new AutoTool());
         modules.add(new ChestStealer());
+        modules.add(new AutoArmor());
+        modules.add(new AutoEat());
         // Render
         modules.add(new Hud());
         modules.add(new Fullbright());
         modules.add(new Esp());
         modules.add(new NoHurtCam());
         modules.add(new XRay());
+        modules.add(new Tracers());
+        modules.add(new StorageEsp());
+        modules.add(new Zoom());
+        modules.add(new Freecam());
     }
 
     public List<Module> getModules() { return modules; }

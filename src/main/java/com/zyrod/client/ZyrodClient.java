@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.zyrod.client.module.Module;
 import com.zyrod.client.module.ModuleManager;
 import com.zyrod.client.util.ConfigManager;
+import com.zyrod.client.util.Projection;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -28,7 +29,7 @@ import org.slf4j.LoggerFactory;
 
 public class ZyrodClient implements ClientModInitializer {
     public static final String NAME = "Zyrod";
-    public static final String VERSION = "1.2.0";
+    public static final String VERSION = "1.3.0";
     public static final Logger LOG = LoggerFactory.getLogger(NAME);
     public static final MinecraftClient mc = MinecraftClient.getInstance();
 
@@ -97,7 +98,10 @@ public class ZyrodClient implements ClientModInitializer {
             }
         }));
 
-        WorldRenderEvents.LAST.register(ModuleManager.INSTANCE::onRender3D);
+        WorldRenderEvents.LAST.register(ctx -> {
+            Projection.update(ctx);
+            ModuleManager.INSTANCE.onRender3D(ctx);
+        });
         HudRenderCallback.EVENT.register((ctx, tickCounter) -> ModuleManager.INSTANCE.onRender2D(ctx));
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> ConfigManager.save());
 
