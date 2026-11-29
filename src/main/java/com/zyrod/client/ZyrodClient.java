@@ -1,6 +1,8 @@
 package com.zyrod.client;
 
 import com.zyrod.client.gui.ClickGuiScreen;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.zyrod.client.module.Module;
 import com.zyrod.client.module.ModuleManager;
 import com.zyrod.client.util.ConfigManager;
 import net.fabricmc.api.ClientModInitializer;
@@ -11,6 +13,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.MinecraftClient;
@@ -25,7 +28,7 @@ import org.slf4j.LoggerFactory;
 
 public class ZyrodClient implements ClientModInitializer {
     public static final String NAME = "Zyrod";
-    public static final String VERSION = "1.0.1";
+    public static final String VERSION = "1.1.0";
     public static final Logger LOG = LoggerFactory.getLogger(NAME);
     public static final MinecraftClient mc = MinecraftClient.getInstance();
 
@@ -54,10 +57,29 @@ public class ZyrodClient implements ClientModInitializer {
 
         // Klavyesi olmayan cihazlar (iOS/Android launcher) icin: sohbete /zyrod yaz
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
-                dispatcher.register(ClientCommandManager.literal("zyrod").executes(ctx -> {
-                    openGuiNextTick = true;
-                    return 1;
-                })));
+                dispatcher.register(ClientCommandManager.literal("zyrod")
+                        .executes(ctx -> {
+                            openGuiNextTick = true;
+                            return 1;
+                        })
+                        // /zyrod <modul> : modulu ac/kapat
+                        .then(ClientCommandManager.argument("module", StringArgumentType.word())
+                                .suggests((ctx, b) -> {
+                                    ModuleManager.INSTANCE.getModules().forEach(m -> b.suggest(m.name));
+                                    return b.buildFuture();
+                                })
+                                .executes(ctx -> {
+                                    String name = StringArgumentType.getString(ctx, "module");
+                                    Module m = ModuleManager.INSTANCE.getByName(name);
+                                    if (m == null) {
+                                        ctx.getSource().sendError(Text.literal("[Zyrod] Modul bulunamadi: " + name));
+                                        return 0;
+                                    }
+                                    m.toggle();
+                                    ctx.getSource().sendFeedback(Text.literal("§d[Zyrod]§f " + m.name + ": "
+                                            + (m.isEnabled() ? "§aACIK" : "§cKAPALI")));
+                                    return 1;
+                                }))));
 
         // Duraklat (ESC) menusune dokunmatik "Zyrod" butonu
         ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
@@ -75,6 +97,7 @@ public class ZyrodClient implements ClientModInitializer {
             }
         }));
 
+        WorldRenderEvents.LAST.register(ModuleManager.INSTANCE::onRender3D);
         HudRenderCallback.EVENT.register((ctx, tickCounter) -> ModuleManager.INSTANCE.onRender2D(ctx));
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> ConfigManager.save());
 

@@ -7,6 +7,7 @@ import com.zyrod.client.module.render.*;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.util.InputUtil;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 
 import java.util.*;
 
@@ -36,6 +37,7 @@ public class ModuleManager {
         modules.add(new Fullbright());
         modules.add(new Esp());
         modules.add(new NoHurtCam());
+        modules.add(new XRay());
     }
 
     public List<Module> getModules() { return modules; }
@@ -72,6 +74,11 @@ public class ModuleManager {
         }
 
         for (Module m : modules) if (m.isEnabled()) m.onTick();
+    }
+
+    public void onRender3D(WorldRenderContext ctx) {
+        Esp esp = get(Esp.class);
+        if (esp != null && esp.isEnabled()) esp.onRender3D(ctx);
     }
 
     public void onRender2D(DrawContext ctx) {

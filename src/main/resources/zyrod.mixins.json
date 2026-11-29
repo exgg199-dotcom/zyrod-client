@@ -6,7 +6,13 @@
   "client": [
     "MinecraftClientAccessor",
     "MinecraftClientMixin",
-    "GameRendererMixin"
+    "GameRendererMixin",
+    "PlayerMoveC2SPacketAccessor",
+    "ClientConnectionMixin",
+    "BlockMixin",
+    "MinecraftClientStaticMixin",
+    "BlockRenderManagerMixin",
+    "IndigoTerrainMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
