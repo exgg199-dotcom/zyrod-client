@@ -9,6 +9,7 @@ import com.zyrod.client.util.ConfigManager;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
@@ -16,11 +17,12 @@ import org.lwjgl.glfw.GLFW;
 import java.util.*;
 
 /**
- * Sol tik: modulu ac/kapat | Sag tik: ayarlari goster
+ * Sol tik: modulu ac/kapat | Sag tik veya sagdaki [+]: ayarlari goster
  * Orta tik: tus ata (ESC/DELETE = tusu kaldir) | Baslik surukle: paneli tasi
+ * Dokunmatik ekranlar icin [+] dugmesi ve sag ustte [X] kapatma butonu vardir.
  */
 public class ClickGuiScreen extends Screen {
-    private static final int W = 110, H = 14;
+    private static final int W = 110, H = 14, EXP = 14;
     private static final Map<Category, int[]> POS = new EnumMap<>(Category.class);
     private static final Set<Module> EXPANDED = new HashSet<>();
 
@@ -32,11 +34,23 @@ public class ClickGuiScreen extends Screen {
 
     public ClickGuiScreen() {
         super(Text.literal("Zyrod ClickGUI"));
-        int x = 10;
+    }
+
+    @Override
+    protected void init() {
+        // Panelleri ekran genisligine sigdir (telefon ekranlarinda alt satira gecer)
+        int x = 6, y = 20;
         for (Category c : Category.values()) {
-            POS.putIfAbsent(c, new int[]{x, 20});
-            x += W + 10;
+            if (x + W > width - 4 && x > 6) {
+                x = 6;
+                y += 120;
+            }
+            int[] p = POS.get(c);
+            if (p == null || p[0] + W > width || p[1] > height - 20) POS.put(c, new int[]{x, y});
+            x += W + 6;
         }
+        addDrawableChild(ButtonWidget.builder(Text.literal("X"), b -> close())
+                .dimensions(width - 24, height - 24, 20, 20).build());
     }
 
     @Override
@@ -61,11 +75,19 @@ public class ClickGuiScreen extends Screen {
                 if (m.isEnabled()) ctx.fill(x, y, x + 2, y + H, accent);
                 String label = binding == m ? "Tusa bas..." : m.name;
                 ctx.drawTextWithShadow(tr, label, x + 5, y + 3, m.isEnabled() ? accent : 0xFFCCCCCC);
+                boolean hasSettings = !m.getSettings().isEmpty();
+                int right = x + W - 4;
+                if (hasSettings) {
+                    String e = EXPANDED.contains(m) ? "-" : "+";
+                    ctx.fill(x + W - EXP, y, x + W, y + H, 0x40FFFFFF);
+                    ctx.drawTextWithShadow(tr, e, x + W - EXP / 2 - tr.getWidth(e) / 2, y + 3, 0xFFFFFFFF);
+                    right -= EXP;
+                }
                 if (m.getKey() > 0 && binding != m) {
                     String k = keyName(m.getKey());
-                    ctx.drawTextWithShadow(tr, k, x + W - tr.getWidth(k) - 4, y + 3, 0xFF777777);
+                    ctx.drawTextWithShadow(tr, k, right - tr.getWidth(k), y + 3, 0xFF777777);
                 }
-                if (hover) {
+                if (hover && slider == null && dragging == null) {
                     ctx.drawTooltip(tr, Text.literal(m.description), mouseX, mouseY + 20);
                 }
                 y += H;
@@ -90,7 +112,7 @@ public class ClickGuiScreen extends Screen {
             }
         }
 
-        ctx.drawTextWithShadow(tr, "Sol: ac/kapat  Sag: ayarlar  Orta: tus ata", 4, height - 12, 0xFF888888);
+        ctx.drawTextWithShadow(tr, "Dokun: ac/kapat  [+]: ayarlar  Baslik: tasi  X: kapat", 4, height - 12, 0xFF888888);
 
         if (slider != null) updateSlider(mouseX);
     }
@@ -109,8 +131,9 @@ public class ClickGuiScreen extends Screen {
             y += H + 2;
             for (Module m : ModuleManager.INSTANCE.getByCategory(c)) {
                 if (in(mx, my, x, y, W, H)) {
-                    if (button == 0) m.toggle();
-                    else if (button == 1 && !m.getSettings().isEmpty()) {
+                    boolean onExpand = !m.getSettings().isEmpty() && mx >= x + W - EXP;
+                    if (button == 0 && !onExpand) m.toggle();
+                    else if ((button == 1 || onExpand) && !m.getSettings().isEmpty()) {
                         if (!EXPANDED.remove(m)) EXPANDED.add(m);
                     } else if (button == 2) binding = m;
                     return true;

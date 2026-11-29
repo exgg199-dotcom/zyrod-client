@@ -8,8 +8,14 @@ Minecraft **Java 1.21.1** (1.21.x) için Fabric tabanlı utility client.
 3. `./gradlew build` ile derleyin, `build/libs/zyrod-client-1.0.0.jar` dosyasını `mods` klasörüne kopyalayın.
 
 ## Kullanım
-- **Sağ Shift** → ClickGUI (Kontroller menüsünden değiştirilebilir)
-- ClickGUI: **Sol tık** aç/kapat · **Sağ tık** ayarlar · **Orta tık** tuş ata (ESC/DELETE = kaldır) · başlığı sürükleyerek paneli taşı
+Menüyü (ClickGUI) açmanın 3 yolu:
+- **Sağ Shift** tuşu (PC — Kontroller menüsünden değiştirilebilir)
+- Sohbete **`/zyrod`** yaz
+- **ESC / duraklat menüsü** → sol üstteki **Zyrod** butonu (telefon / iPhone launcher'ları için)
+
+ClickGUI: **Dokun / sol tık** aç/kapat · **[+]** veya sağ tık ayarlar · **Orta tık** tuş ata (ESC/DELETE = kaldır) · başlığı sürükleyerek paneli taşı · **X** kapat
+
+> Mobil (Zenith / Amethyst / Pojav vb.): Minecraft sürümü **1.21 veya 1.21.1** olmalı, Fabric Loader ve Fabric API kurulu olmalı.
 - Ayarlar `.minecraft/config/zyrod.json` dosyasına kaydedilir.
 
 ## Modüller

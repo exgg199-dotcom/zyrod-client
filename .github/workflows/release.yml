@@ -35,7 +35,7 @@ jobs:
             Minecraft Java 1.21.1 icin Fabric utility client.
 
             **Kurulum:** Fabric Loader 1.21.1 + Fabric API kurun, `zyrod-client-*.jar` dosyasini `.minecraft/mods` klasorune atin.
-            **ClickGUI:** Sag Shift
+            **Menu:** Sag Shift, sohbete `/zyrod` veya ESC menusundeki Zyrod butonu (telefon icin)
 
             Moduller: KillAura, TriggerBot, AutoTotem, Fly, Speed, Sprint, Step, Spider, NoFall, FastPlace, AutoRespawn, HUD, Fullbright, ESP, NoHurtCam
 
