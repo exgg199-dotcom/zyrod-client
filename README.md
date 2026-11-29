@@ -1,0 +1,39 @@
+# Zyrod Client
+
+Minecraft **Java 1.21.1** (1.21.x) için Fabric tabanlı utility client.
+
+## Kurulum
+1. [Fabric Loader](https://fabricmc.net/use/) 1.21.1 kurun.
+2. [Fabric API](https://modrinth.com/mod/fabric-api) (1.21.1) jar'ını `mods` klasörüne atın.
+3. `./gradlew build` ile derleyin, `build/libs/zyrod-client-1.0.0.jar` dosyasını `mods` klasörüne kopyalayın.
+
+## Kullanım
+- **Sağ Shift** → ClickGUI (Kontroller menüsünden değiştirilebilir)
+- ClickGUI: **Sol tık** aç/kapat · **Sağ tık** ayarlar · **Orta tık** tuş ata (ESC/DELETE = kaldır) · başlığı sürükleyerek paneli taşı
+- Ayarlar `.minecraft/config/zyrod.json` dosyasına kaydedilir.
+
+## Modüller
+| Kategori | Modül | Açıklama |
+|---|---|---|
+| Combat | KillAura (R) | Menzildeki oyuncu/mob/hayvanlara otomatik vurur (Range, Rotate, Cooldown) |
+| Combat | TriggerBot | Nişangahtaki varlığa vurur |
+| Combat | AutoTotem | Sol ele otomatik Totem koyar |
+| Movement | Fly (F) | Hayatta kalmada uçuş (Speed, AntiKick) |
+| Movement | Speed | Hızlı hareket (Speed, AutoJump) |
+| Movement | Sprint | Sürekli koşma |
+| Movement | Step | Bloklara zıplamadan çıkma (Height) |
+| Movement | Spider | Duvara tırmanma |
+| Player | NoFall | Düşme hasarını engeller |
+| Player | FastPlace | Blok koyma gecikmesi yok |
+| Player | AutoRespawn | Otomatik yeniden doğma |
+| Render | HUD | Watermark, ArrayList, koordinat (Rainbow) |
+| Render | Fullbright | Gece görüşü |
+| Render | ESP | Varlıkları duvar arkasından parlatır |
+| Render | NoHurtCam | Hasar kamera sallanmasını kapatır |
+
+## Not
+Tek oyunculu dünyalar veya buna izin veren sunucular içindir. Çoğu sunucuda bu tür modlar
+kurallara aykırıdır ve anti-cheat tarafından tespit edilip ban'e yol açabilir.
+
+## Geliştirme
+Yeni modül: `Module`'den türet, `ModuleManager.init()` içine ekle. `./gradlew runClient` ile test et.
