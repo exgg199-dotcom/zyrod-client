@@ -62,6 +62,20 @@ Hilesiz oynanışta Grim hiç alarm vermedi. Modüllerin Grim'e karşı sonuçla
 | Scaffold (RotationPlace, Post) | |
 | AirJump, Step, NoSlow (az sayıda) | |
 
+### Daha agresif kurulum: Lightning Grim 2.3.75 + Intave 14.9.7 (aynı anda)
+| Modül | Lightning Grim | Intave (ücretsiz sürüm, bulut kapalı) |
+|---|---|---|
+| Hilesiz oynanış | alarm yok | alarm yok |
+| Sprint, AutoTotem, FastPlace, ChestStealer | alarm yok | alarm yok |
+| ESP, XRay, Fullbright | alarm yok | alarm yok |
+| Speed | Simulation | physics |
+| Spider, Jesus | Simulation | physics (yüksek VL) |
+| Velocity (Anti-KB) | AntiKB, Simulation | physics (yüksek VL) |
+| Fly, NoFall, Criticals | Simulation / GroundSpoof | alarm yok |
+| KillAura | AimDuplicateLook | alarm yok (dövüş kontrolleri buluta bağlı) |
+| Scaffold | RotationPlace, PositionPlace, AirLiquidPlace | physics |
+| Step, AirJump, NoSlow | birkaç alarm | alarm yok |
+
 ## Not
 Tek oyunculu dünyalar veya buna izin veren sunucular içindir. Çoğu sunucuda bu tür modlar
 kurallara aykırıdır ve anti-cheat tarafından tespit edilip ban'e yol açabilir.
